@@ -1,130 +1,96 @@
+# Terminal va nvim sozlamalari
 
-Recomenndet terminal - ghostty
-setting .config/ghostty/config
+| Papka | Nima | Qayerga ulanadi |
+|---|---|---|
+| `lazyvim/` | **Asosiy nvim config** (LazyVim) | `~/.config/nvim` |
+| `tmux/tmux.conf` | tmux | `~/.tmux.conf` |
+| `kitty/kitty.conf` | kitty terminal (Linux) | `~/.config/kitty/kitty.conf` |
+| `ghostty/config` | ghostty terminal (macOS/Linux) | `~/.config/ghostty/config` |
+| `alacritty/alacritty.toml` | alacritty (Windows) | `%APPDATA%\alacritty\alacritty.toml`, qo'lda nusxalanadi |
+| `init.lua`, `lua/` | Eski custom nvim, arxiv sifatida | ulanmaydi |
 
+O'rnatish: `./install.sh` (batafsil: [Install.md](Install.md)).
+**Bir nechta kursor, debug va testlar: [Qollanma.md](Qollanma.md).**
+Boshqa qo'llanmalar: [Tmux.md](Tmux.md), [Debugger.md](Debugger.md), [ReadmeZsh.md](ReadmeZsh.md).
 
-# Shrift sozlamalari
-font-family = "JetBrainsMono Nerd Font"
-font-size = 14
+## Tugmalar
 
-# Ranglar mavzusi (Ghostty-da ko'plab ichki mavzular bor)
-theme = tokyonight
+`<leader>` = Space. To'liq ro'yxat: Space bosib kuting yoki `<leader>sk`.
 
-# Oyna sozlamalari
-window-padding-x = 10
-window-padding-y = 10
-# Fon shaffofligi (0.0 dan 1.0 gacha)
-background-opacity = 0.97
+### Kod bo'ylab yurish
 
-# Fonni xiralashtirish (macOS-da ishlaydi)
-background-blur = true
-# Kursorni sozlash
+| Tugma | Vazifasi |
+|---|---|
+| `gd` yoki `<leader>gd` | Ta'rifga o'tish |
+| `gr` yoki `<leader>gr` | Qayerda ishlatilgan |
+| `gi` / `gt` | Implementation / tur ta'rifi |
+| `gD` | JS/TS: `.d.ts` emas, asl kodga o'tish |
+| `<C-o>` / `<C-i>` | Orqaga / oldinga qaytish |
+| `K` / `gl` | Hujjat / xato tafsiloti |
+| `<leader>lr` `la` `ld` `lf` | Rename, code action, fayl xatolari, formatlash |
 
-cursor-style = block
-shell-integration = zsh
+### Tahrirlash
 
-# GPU va renderlashni optimallashtirish
-unfocused-split-opacity = 0.7
+| Tugma | Vazifasi |
+|---|---|
+| `jk` | Normal rejimga o'tish (insert, visual, terminal) |
+| `<C-s>` | Saqlash |
+| `<C-/>` | Komment |
+| `<A-j>` / `<A-k>` | Qatorni surish |
+| `<C-n>`, `<leader>sA` | Bir nechta kursor, barcha o'xshashlar |
+| `<C-a>` `<C-e>` `<C-b>` `<C-f>` | Insert: qator boshi, oxiri, chap, o'ng. tmux ichida `<C-a>` ikki marta |
+| `<leader>ya` / `<A-f>` | Butun faylni nusxalash / kodni yig'ish |
 
-# --- Klaviatura kombinatsiyalari ---
-# F11 bosilganda Fullscreen qilish (Huddi Alacritty kabi)
-keybind = f11=toggle_fullscreen
-# Command+Enter (macOS) yoki Alt+Enter (Linux) orqali ham qilish mumkin
-keybind = super+enter=toggle_fullscreen
+### Oyna, fayl, git
 
+| Tugma | Vazifasi |
+|---|---|
+| `<C-h/j/k/l>` | nvim oynalari va tmux panellari orasida yurish |
+| `\|` / `\` / `<leader>z` | Vertikal, gorizontal bo'lish, faqat shu oyna |
+| `<Tab>` / `<S-Tab>` | Keyingi / oldingi buffer |
+| `<leader>bd` / `<leader>bo` | Bufferni / boshqalarini yopish |
+| `<leader>e`, `<leader>ff`, `<leader>fg`, `<leader>fr` | Fayllar daraxti, fayl, matn, oxirgi fayllar |
+| `<C-\>` | Terminal |
+| `<leader>gg` / `<leader>gv` | Lazygit (commit, push, pull) / git diff |
+| `<leader>hp` / `<leader>hr` | O'zgarishni ko'rish / qaytarish |
+| `<leader>L` | Lazy (plugin menejeri) |
 
+### Eski configdan farqi
 
-Windows terminal setup
-Recomenndet alacrity terminal
-setup C:\Users\User\AppData\Roaming\alacritty\alacritty.toml
+| Eski | Yangi | Sabab |
+|---|---|---|
+| `<leader>w` (saqlash) | `<C-s>` | `<leader>w` oynalar guruhi |
+| `<leader>x`, `<C-x>`, `<leader>q` | `<leader>bd`, `<leader>bo` | LazyVim'da bu tugmalar boshqa guruhlarga tegishli |
+| `<leader>s` (multi-kursor) | `<C-n>` | `<leader>s` qidiruv guruhi |
+| `<leader>t`, `<leader>ts` (terminal) | `<C-\>` | `<leader>t` test guruhi |
+| `<leader>gp`, `gl`, `gc` ... (fugitive) | `<leader>gg` | Lazygit hammasini bitta oynada beradi |
+| `<leader>b` (breakpoint) | `<leader>db` | `<leader>b` buffer guruhi |
 
-# Alacritty Configuration
+## O'zi o'rnatiladigan paketlar
 
+`./install.sh` hammasini o'rnatadi, `:Mason` dan qidirish shart emas.
 
-# Terminal ochiladigan boshlang'ich papka
-# Eslatma: Windowsda slashelarni "/" ko'rinishida yozish xavfsizroq
-general.working_directory = "D:/"
+| Ish turi | Server (`gd`, autocomplete, xatolar) | Linter / formatter |
+|---|---|---|
+| React, Next, Nest, Expo (JS/TS) | vtsls, tailwindcss, emmet | eslint, prettier |
+| Laravel (PHP, Blade) | intelephense, tailwindcss, emmet | blade-formatter |
+| HTML, CSS, JSON | html, cssls, jsonls | prettier |
+| Prisma | prismals | |
+| Docker, Compose | dockerls, compose | hadolint |
+| YAML, TOML | yamlls, taplo | prettier (YAML) |
+| Bash | bashls | shellcheck, shfmt |
+| Python | pyright | ruff |
+| Markdown, Lua | marksman, lua_ls | stylua (Lua) |
+| Debug | js, php, python adapterlari | |
 
-# Agar ma'lum bir loyiha papkasida ochilmoqchi bo'lsangiz:
-# general.working_directory = "D:/findwork/findwork-client"
+SQL, GraphQL, Nginx, Makefile, INI, CSV, git fayllari uchun faqat ranglash bor.
 
-[window]
-# Oynani biroz shaffof qilish (nvim chiroyli ko'rinishi uchun)
-opacity = 0.95
-startup_mode = "Fullscreen" # Yoki "Maximized" qilsangiz tepadagi panel ko'rinib turadi
+**Boshqa til kerak bo'lsa** (Go, Vue, Rust ...): `:LazyExtras` ni oching, `lang.go` kabi qatorda `x` bosing va nvim'ni qayta oching. Tanlov `lazyvim/lazyvim.json` ga yoziladi. Commit qilsangiz, keyingi kompyuterda ham o'rnatiladi.
 
-# Oynaning chetidagi ramkalarni sozlash
-padding = { x = 10, y = 10 }
-# Sarlavha satrini olib tashlash (minimalizm uchun 'None', bo'lmasa 'Full')
-decorations = "Full"
+## Bilib qo'ying
 
-[scrolling]
-history = 10000
-
-[font]
-# Neovimda ikonkalarni ko'rish uchun "Nerd Font" o'rnatilgan bo'lishi shart!
-# Masalan: "JetBrainsMono Nerd Font" yoki "CascadiaCode NF"
-normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
-bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
-italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
-size = 11.0
-
-[colors]
-# Alacritty uchun ranglar (Masalan: Tokyo Night yoki Catppuccin stili)
-[colors.primary]
-background = "#1a1b26"
-foreground = "#a9b1d6"
-
-[colors.normal]
-black =   "#32344a"
-red =     "#f7768e"
-green =   "#9ece6a"
-yellow =  "#e0af68"
-blue =    "#7aa2f7"
-magenta = "#ad8ee6"
-cyan =    "#449dab"
-white =   "#787c99"
-
-[colors.bright]
-black =   "#444b6a"
-red =     "#ff7a93"
-green =   "#b9f27c"
-yellow =  "#ff9e64"
-blue =    "#7da6ff"
-magenta = "#bb9af7"
-cyan =    "#0db9d7"
-white =   "#acb0d0"
-
-[cursor]
-style = "Block"
-blink_interval = 500
-
-[env]
-# Neovimda ranglar to'g'ri chiqishi uchun (TrueColor)
-TERM = "xterm-256color"
-
-[[keyboard.bindings]]
-key = "F11"
-action = "ToggleFullscreen"
-
-[[keyboard.bindings]]
-key = "V"
-mods = "Control|Shift"
-action = "Paste"
-
-[[keyboard.bindings]]
-key = "C"
-mods = "Control|Shift"
-action = "Copy"
-
-# [terminal.shell]
-# Windowsda standart terminal sifatida Git Bashni tanlash (Manzilni tekshiring)
-# program = "C:\\Program Files\\Git\\bin\\bash.exe"
-# args = ["--login", "-i"]
-
-# Agar windowsda subsystem qilib linux ishlatilsa unda ishlash tavsiya etiladi.
-<!-- [terminal.shell] -->
-<!-- program = "wsl.exe" -->
-# -u dan keyin faqat user nomi: ziynatilloh
-# --cd dan keyin Linuxdagi to'liq yo'l: /home/ziynatilloh/projects
-<!-- args = ["-d", "Ubuntu", "-u", "ziynatilloh", "--cd", "/home/ziynatilloh/projects"] -->
+- **PHP'da birinchi `gd`** kechikishi mumkin: intelephense loyihani ochganda `vendor/` ni indekslaydi (o'rtacha loyihada 10 soniyagacha). `composer install` qilinmagan loyihada framework klasslariga o'tib bo'lmaydi.
+- **Prettier** faqat loyihada `.prettierrc` (yoki shunga o'xshash config) bo'lsa ishlaydi. Har doim ishlashi uchun `lazyvim/lua/config/options.lua` da `lazyvim_prettier_needs_config = false`.
+- **blade-formatter** va **ruff format** ham faqat o'z configi bor loyihada (`.bladeformatterrc.json`, `pyproject.toml`/`ruff.toml`).
+- **Pint** kompyuterda `php` bo'lsa ishlaydi, aks holda PHP'ni intelephense formatlaydi.
+- LSP holati: `:checkhealth vim.lsp`, serverlar: `:Mason`.

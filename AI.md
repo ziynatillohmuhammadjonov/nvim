@@ -1,3 +1,5 @@
+> Eslatma: Avante va boshqa AI pluginlar hozir configdan olib tashlangan. Quyidagilar faqat ularni qayta qo'shsangiz kerak bo'ladi.
+
 AI ni sozlash uchun kerakli ai ni api keyini olib mos ravishda ~/.zshrc yoki ~/.bashrc ga api keyni qo'shib qo'yamiz va uni yangilaylmiz source ~/.zshrc yoki source ~/.bashrc orqali. API keylar nomi mos bo'lishi kerak.
 
 
@@ -38,4 +40,4 @@ printenv GEMINI_API_KEY
 
 yoki 
 
-echo GEMINI_API_KEY 
+echo $GEMINI_API_KEY 

@@ -1,0 +1,28 @@
+# Shrift sozlamalari
+font-family = "JetBrainsMono Nerd Font"
+font-size = 14
+
+# Ranglar mavzusi (Ghostty-da ko'plab ichki mavzular bor)
+theme = tokyonight
+
+# Oyna sozlamalari
+window-padding-x = 10
+window-padding-y = 10
+# Fon shaffofligi (0.0 dan 1.0 gacha)
+background-opacity = 0.97
+
+# Fonni xiralashtirish (macOS-da ishlaydi)
+background-blur = true
+# Kursorni sozlash
+
+cursor-style = block
+shell-integration = zsh
+
+# GPU va renderlashni optimallashtirish
+unfocused-split-opacity = 0.7
+
+# --- Klaviatura kombinatsiyalari ---
+# F11 bosilganda Fullscreen qilish (Huddi Alacritty kabi)
+keybind = f11=toggle_fullscreen
+# Command+Enter (macOS) yoki Alt+Enter (Linux) orqali ham qilish mumkin
+keybind = super+enter=toggle_fullscreen

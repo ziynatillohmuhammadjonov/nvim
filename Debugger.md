@@ -1,50 +1,26 @@
-Debugger Setup Guide (NestJS / NextJS)
+# Debugger (NestJS / Next.js / Laravel)
 
-Ushbu konfiguratsiya Neovim-da TypeScript/JavaScript loyihalarini professional debug qilish uchun ishlatiladi.
-1. Talablar
+Adapterlarni (`js-debug-adapter`, `php-debug-adapter`) Mason o'zi o'rnatadi, qo'lda build qilish kerak emas.
 
-    Node.js (v18+)
+## NestJS
 
-    Git
+1. `npm run start:debug` (9229-port).
+2. Kerakli qatorda `<leader>db` bilan breakpoint qo'ying.
+3. `<F5>` bosib **NestJS: Attach (9229)** ni tanlang.
 
-2. Debugger Adapterini o'rnatish
+## Laravel (Xdebug)
 
-Har bir OS-da terminalni oching va quyidagi buyruqlarni ketma-ket yurgizing:
-MacOS / Linux (Bash/Zsh)
-Bash
+1. Konteynerda Xdebug yoqilgan bo'lsin: `xdebug.mode=debug`, `xdebug.client_host=host.docker.internal`, port 9003.
+2. `<F5>` bosib **Laravel: Xdebug (9003)** ni tanlang va sahifani oching.
 
-# Papka yaratish
-mkdir -p ~/.local/share/nvim/vscode-js-debug
-cd ~/.local/share/nvim/vscode-js-debug
+Konteynerdagi yo'l `/var/www/html` bo'lmasa, `lazyvim/lua/plugins/dev.lua` dagi `pathMappings` ni o'zgartiring.
 
-# Kodni klon qilish
-git clone https://github.com/microsoft/vscode-js-debug .
+## Tugmalar
 
-# O'rnatish va Build qilish
-npm install
-npx gulp vsDebugServerBundle
-
-Windows (PowerShell)
-PowerShell
-
-# Papka yaratish
-New-Item -Path "$HOME\.local\share\nvim\vscode-js-debug" -ItemType Directory -Force
-cd "$HOME\.local\share\nvim\vscode-js-debug"
-
-# Kodni klon qilish
-git clone https://github.com/microsoft/vscode-js-debug .
-
-# O'rnatish va Build qilish
-npm install
-npx gulp vsDebugServerBundle
-
-3. Loyihada foydalanish
-
-    Loyihangizni debug rejimida ishga tushiring:
-    Bash
-
-    npm run start:debug
-
-    Neovim-da kodingizga breakpoint qo'ying (<leader>b).
-
-    <F5> ni bosing va "NestJS: Attach" ni tanlang.
+| Tugma | Vazifasi |
+|---|---|
+| `<F5>` | Boshlash / davom ettirish |
+| `<F10>` `<F11>` `<F12>` | Step over, into, out |
+| `<leader>db` / `<leader>dB` | Breakpoint / shartli breakpoint |
+| `<leader>du` / `<leader>de` | Debug oynasi / o'zgaruvchi qiymati |
+| `<leader>dt` | To'xtatish |

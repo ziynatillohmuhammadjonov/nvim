@@ -1,3 +1,5 @@
+Bash ishlatsangiz quyidagi alias'larni `~/.zshrc` o'rniga `~/.bashrc` ga yozing. Papka nomi kompyuteringizdagiga mos bo'lsin (`~/projects` yoki `~/Projects`).
+
 .zshrc fayliga mana buni qo'shib qo'ysangiz:
 Bash
 

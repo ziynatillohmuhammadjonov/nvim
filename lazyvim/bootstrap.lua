@@ -49,9 +49,13 @@ local missing = vim.tbl_filter(function(lang)
 end, parsers)
 say(("Treesitter: %d/%d parser o'rnatildi"):format(#parsers - #missing, #parsers))
 
-vim.list_extend(failed, missing)
 if #failed > 0 then
   say("O'rnatilmadi: " .. table.concat(failed, ", ") .. " (sababi: :MasonLog)")
+end
+if #missing > 0 then
+  say("O'rnatilmadi: " .. table.concat(missing, ", ") .. " (parserlar, sababi to'liq logda)")
+end
+if #failed + #missing > 0 then
   vim.cmd("cquit 1")
 end
 vim.cmd("qa!")

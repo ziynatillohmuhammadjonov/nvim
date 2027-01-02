@@ -31,6 +31,20 @@ function Update-Path {
   $env:Path = (@($env:Path) + $fresh | Where-Object { $_ }) -join ';'
 }
 
+# winget gcc ni o'rnatib, PATH'ga qo'shmagan bo'lishi mumkin: papkasidan topib, o'zimiz qo'shamiz
+function Add-Gcc {
+  if (Test-Cmd gcc) { return }
+  $gcc = $env:LOCALAPPDATA, $env:ProgramFiles |
+    ForEach-Object { Join-Path $_ 'Microsoft\WinGet\Packages'; Join-Path $_ 'WinGet\Packages' } |
+    ForEach-Object { Get-ChildItem "$_\BrechtSanders.WinLibs*\mingw*\bin\gcc.exe" -ErrorAction SilentlyContinue } |
+    Select-Object -First 1
+  if (-not $gcc) { return }
+  $env:Path += ";$($gcc.DirectoryName)"
+  $user = [Environment]::GetEnvironmentVariable('Path', 'User')
+  [Environment]::SetEnvironmentVariable('Path', (@($user, $gcc.DirectoryName) | Where-Object { $_ }) -join ';', 'User')
+  Write-Host "PATH    $($gcc.DirectoryName)"
+}
+
 # Papka junction orqali ulanadi: symlinkdan farqli, admin huquqi kerak emas
 function Connect-Config($name, $dest) {
   $src = Join-Path $PSScriptRoot $name
@@ -65,6 +79,7 @@ if (-not $Link) {
     @{ Id = 'DEVCOM.JetBrainsMonoNerdFont'; Test = { Test-Font } }
   )
   Update-Path
+  Add-Gcc
   $missing = @($apps | Where-Object { -not (& $_.Test) })
   if ($missing -and -not (Test-Cmd winget)) {
     throw "winget topilmadi. Microsoft Store'dan 'App Installer' ni o'rnating yoki bularni qo'lda o'rnating: $($missing.Id -join ', ')"
@@ -75,6 +90,7 @@ if (-not $Link) {
     if ($LASTEXITCODE -ne 0) { Write-Warning "$($app.Id) o'rnatilmadi (winget kodi: $LASTEXITCODE)" }
   }
   Update-Path
+  Add-Gcc
 }
 
 # 2. Configlar
@@ -90,6 +106,10 @@ if (-not $Link) {
   }
   if ("$(nvim --version)" -match 'NVIM v(\d+\.\d+\.\d+)' -and [version]$Matches[1] -lt [version]'0.11.2') {
     throw "Neovim $($Matches[1]) eski, 0.11.2+ kerak: winget upgrade --id Neovim.Neovim"
+  }
+  # Kompilyatorsiz birorta ham treesitter parser yig'ilmaydi ("cl.exe: program not found")
+  if (-not $env:CC -and -not (Test-Cmd cl) -and -not (Test-Cmd gcc)) {
+    throw "C kompilyator (gcc) topilmadi. Buni yurgizing: winget install --id BrechtSanders.WinLibs.POSIX.UCRT --exact --source winget ; keyin yangi oynada skriptni qayta yurgizing."
   }
   # Mason .gz fayllarni ochishi uchun gzip kerak, u Git bilan birga keladi
   $gitRoot = Split-Path (Split-Path (Split-Path (git --exec-path)))

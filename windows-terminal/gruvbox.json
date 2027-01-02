@@ -1,0 +1,62 @@
+{
+  "profiles": [
+    {
+      "updates": "{61c54bbd-c2c7-5271-96e7-009a87ff44bf}",
+      "colorScheme": "Gruvbox (kitty)",
+      "font": {
+        "face": "JetBrainsMono Nerd Font",
+        "size": 12
+      },
+      "padding": "8",
+      "cursorShape": "bar",
+      "bellStyle": "none"
+    },
+    {
+      "updates": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+      "colorScheme": "Gruvbox (kitty)",
+      "font": {
+        "face": "JetBrainsMono Nerd Font",
+        "size": 12
+      },
+      "padding": "8",
+      "cursorShape": "bar",
+      "bellStyle": "none"
+    },
+    {
+      "updates": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+      "colorScheme": "Gruvbox (kitty)",
+      "font": {
+        "face": "JetBrainsMono Nerd Font",
+        "size": 12
+      },
+      "padding": "8",
+      "cursorShape": "bar",
+      "bellStyle": "none"
+    }
+  ],
+  "schemes": [
+    {
+      "name": "Gruvbox (kitty)",
+      "background": "#1d2021",
+      "foreground": "#ebdbb2",
+      "cursorColor": "#ebdbb2",
+      "selectionBackground": "#3c3836",
+      "black": "#1d2021",
+      "brightBlack": "#928374",
+      "red": "#cc241d",
+      "brightRed": "#fb4934",
+      "green": "#98971a",
+      "brightGreen": "#b8bb26",
+      "yellow": "#d79921",
+      "brightYellow": "#fabd2f",
+      "blue": "#458588",
+      "brightBlue": "#83a598",
+      "purple": "#b16286",
+      "brightPurple": "#d3869b",
+      "cyan": "#689d6a",
+      "brightCyan": "#8ec07c",
+      "white": "#a89984",
+      "brightWhite": "#ebdbb2"
+    }
+  ]
+}

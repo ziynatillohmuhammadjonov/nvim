@@ -2,14 +2,15 @@
 
 | Papka | Nima | Qayerga ulanadi |
 |---|---|---|
-| `lazyvim/` | **Asosiy nvim config** (LazyVim) | `~/.config/nvim` |
+| `lazyvim/` | **Asosiy nvim config** (LazyVim) | `~/.config/nvim`, Windows: `%LOCALAPPDATA%\nvim` |
 | `tmux/tmux.conf` | tmux | `~/.tmux.conf` |
 | `kitty/kitty.conf` | kitty terminal (Linux) | `~/.config/kitty/kitty.conf` |
 | `ghostty/config` | ghostty terminal (macOS/Linux) | `~/.config/ghostty/config` |
-| `alacritty/alacritty.toml` | alacritty (Windows) | `%APPDATA%\alacritty\alacritty.toml`, qo'lda nusxalanadi |
+| `alacritty/alacritty.toml` | alacritty (Windows) | `%APPDATA%\alacritty\alacritty.toml` |
+| `windows-terminal/` | Windows Terminal ranglari va shrifti | `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\nvim-config` |
 | `init.lua`, `lua/` | Eski custom nvim, arxiv sifatida | ulanmaydi |
 
-O'rnatish: `./install.sh` (batafsil: [Install.md](Install.md)).
+O'rnatish: Linux/macOS'da `./install.sh`, Windows'da `powershell -ExecutionPolicy Bypass -File install.ps1` (batafsil: [Install.md](Install.md)).
 **Bir nechta kursor, debug va testlar: [Qollanma.md](Qollanma.md).**
 Boshqa qo'llanmalar: [Tmux.md](Tmux.md), [Debugger.md](Debugger.md), [ReadmeZsh.md](ReadmeZsh.md).
 
@@ -68,7 +69,7 @@ Boshqa qo'llanmalar: [Tmux.md](Tmux.md), [Debugger.md](Debugger.md), [ReadmeZsh.
 
 ## O'zi o'rnatiladigan paketlar
 
-`./install.sh` hammasini o'rnatadi, `:Mason` dan qidirish shart emas.
+`./install.sh` (Windows'da `install.ps1`) hammasini o'rnatadi, `:Mason` dan qidirish shart emas.
 
 | Ish turi | Server (`gd`, autocomplete, xatolar) | Linter / formatter |
 |---|---|---|

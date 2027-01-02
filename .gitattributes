@@ -1,0 +1,2 @@
+# Windows'da git CRLF ga aylantirsa, install.sh WSL va Git Bash'da ishlamaydi
+*.sh text eol=lf

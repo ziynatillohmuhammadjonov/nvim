@@ -1,4 +1,4 @@
--- install.sh chaqiradi: configdagi barcha Mason paketlari va treesitter parserlarini
+-- install.sh va install.ps1 chaqiradi: configdagi barcha Mason paketlari va treesitter parserlarini
 -- o'rnatib, tugashini kutadi. Ro'yxat shu yerda emas, lua/plugins va lazyvim.json da.
 local function say(msg)
   io.stdout:write("\n" .. msg .. "\n")

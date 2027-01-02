@@ -1,14 +1,8 @@
 # O'rnatish
 
-## 1. Dasturlar
+Oldindan faqat Git kerak. Neovim, LazyVim va qolgan hammasini skript o'zi o'rnatadi.
 
-- **Arch:** `sudo pacman -S neovim git nodejs npm python unzip curl ripgrep fd fzf lazygit tmux kitty wl-clipboard gcc ttf-jetbrains-mono-nerd`
-- **macOS:** `brew install neovim git node python ripgrep fd fzf lazygit tmux` va `brew install --cask font-jetbrains-mono-nerd-font`
-- **Ubuntu/Debian:** `sudo apt install git nodejs npm python3-venv unzip curl ripgrep fd-find fzf tmux build-essential xclip`. Neovim va lazygit'ni rasmiy relizdan oling, apt'dagisi eski bo'lishi mumkin.
-
-Neovim 0.11.2 yoki yangirog'i kerak. Nerd Font bo'lmasa ikonkalar ko'rinmaydi.
-
-## 2. Configlarni ulash
+## Linux, macOS, WSL
 
 ```bash
 git clone https://github.com/ziynatillohmuhammadjonov/nvim.git ~/Projects/nvim
@@ -16,16 +10,38 @@ cd ~/Projects/nvim
 ./install.sh
 ```
 
-Skript symlink yaratadi, so'ng nvim pluginlari, LSP serverlar, linterlar va parserlarni o'rnatadi (bir necha daqiqa). Xato bo'lsa nomini aytadi, qayta yurgizish xavfsiz. Faqat symlink kerak bo'lsa: `./install.sh --link`.
+Skript tartib bilan:
 
- Oldingi configlar o'chirilmaydi, `.bak-<sana>` nomi bilan yonida qoladi.
+1. Yo'q dasturlarni o'rnatadi: Neovim, Node, Python, ripgrep, fd, fzf, lazygit, tmux, gcc, Nerd Font, Linux'da kitty. Arch'da `pacman`, macOS'da `brew`, Ubuntu/Debian'da `apt` ishlatiladi (`sudo` parol so'raydi). Ubuntu/Debian'da Neovim va lazygit rasmiy relizdan `~/.local` ga olinadi, chunki apt'dagisi eski.
+2. Configlarni symlink qiladi. Oldingilari o'chirilmaydi, `.bak-<sana>` nomi bilan yonida qoladi.
+3. LazyVim, pluginlar, LSP serverlar, linterlar, parserlar va tmux pluginlarini yuklaydi (bir necha daqiqa).
+
+Xato bo'lsa nomini aytadi, qayta yurgizish xavfsiz. Faqat symlink kerak bo'lsa: `./install.sh --link`.
 Qaytarish: symlinkni o'chirib, `.bak-...` papkani asl nomiga qaytaring.
 
-Windows'da `lazyvim/` ni `%LOCALAPPDATA%\nvim` ga, `alacritty/alacritty.toml` ni `%APPDATA%\alacritty\` ga nusxalang.
+macOS'da oldin [Homebrew](https://brew.sh) kerak. Boshqa distributivda dasturlarni qo'lda o'rnating (Neovim 0.11.2+), so'ng skriptni yurgizing.
 
-## 3. Tayyor
+## Windows
+
+PowerShell'da:
+
+```powershell
+winget install --id Git.Git -e   # Git bo'lmasa; keyin yangi oyna oching
+git clone https://github.com/ziynatillohmuhammadjonov/nvim.git
+cd nvim
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+Skript Neovim, Node, Python, ripgrep, fd, fzf, lazygit, gcc, Alacritty va Nerd Font'dan yo'qlarini o'rnatadi, `lazyvim/` ni `%LOCALAPPDATA%\nvim` ga, `alacritty/` ni `%APPDATA%\alacritty` ga ulaydi, so'ng plugin va LSP serverlarni o'rnatadi. O'rnatishda Windows ruxsat so'rashi mumkin.
+
+- Admin huquqi skriptning o'ziga kerak emas. Ulangandan keyin repo papkasini ko'chirmang, ko'chirsangiz skriptni qayta yurgizing.
+- Oldingi configlar `.bak-<sana>` nomi bilan yonida qoladi. Faqat ulash: oxiriga `-Link` qo'shing.
+- Asosiy terminal: Alacritty. Windows Terminal ham xuddi shu rang va shriftni oladi (oynasini qayta oching). Uning sozlamalarida o'zingiz tanlagan rang yoki shrift bo'lsa, o'shanisi ustun turadi.
+- tmux, kitty va ghostty Windows'da ishlamaydi. tmux kerak bo'lsa, WSL ichida `./install.sh` ni yurgizing.
+
+## Tayyor
 
 `nvim` ni oching. Nimalar o'rnatilgani: [Readme.md](Readme.md#ozi-ornatiladigan-paketlar), holati: `:Mason`.
-Tmux pluginlari: [Tmux.md](Tmux.md).
+Tmux: [Tmux.md](Tmux.md).
 
-`install.sh` ishlatilmasa (Windows), birinchi ochishda plugin va paketlar o'zi o'rnatiladi. "Package is already installing" xabari chiqsa, Enter bosing, tugashini kuting va nvim'ni qayta oching.
+Skript `--link` / `-Link` bilan yurgizilgan bo'lsa, birinchi ochishda plugin va paketlar o'zi o'rnatiladi. "Package is already installing" xabari chiqsa, Enter bosing, tugashini kuting va nvim'ni qayta oching.
